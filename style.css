@@ -1,44 +1,68 @@
-.container{
+/* =====================================================
+   TIC TAC TOE GAME - CSS STYLESHEET
+   ===================================================== */
+
+/* GAME BOARD CONTAINER */
+/* Creates a 3x3 grid layout for the game board */
+.container {
     display: grid;
-    grid-template-columns: repeat(3, 100px);
-    justify-content: center;
+    grid-template-columns: repeat(3, 100px);  /* 3 columns, each 100px wide */
+    justify-content: center;                  /* Center the grid horizontally */
 }
-.child{
-    border:1px solid black;
-    height: 100px;
-    font-size: 60px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+
+/* GAME BOARD CELLS */
+/* Styles each individual cell of the game board */
+.child {
+    border: 1px solid black;        /* Black border around each cell */
+    height: 100px;                  /* Square cells (100px x 100px) */
+    font-size: 60px;                /* Large symbols (🔴 and 🔵) */
+    display: flex;                  /* Use flexbox for centering content */
+    justify-content: center;        /* Center symbols horizontally */
+    align-items: center;            /* Center symbols vertically */
 }
-.child:first-child, .child:nth-child(2), .child:nth-child(3){
+
+/* REMOVE TOP BORDERS - First row of cells */
+/* Cells in the top row don't need top borders */
+.child:first-child, .child:nth-child(2), .child:nth-child(3) {
     border-top: none;
 }
-.child:first-child, .child:nth-child(4), .child:nth-child(7){
+
+/* REMOVE LEFT BORDERS - First column of cells */
+/* Cells in the first column don't need left borders */
+.child:first-child, .child:nth-child(4), .child:nth-child(7) {
     border-left: none;
 }
-.child:last-child, .child:nth-child(7), .child:nth-child(8){
-    border-bottom:none ;
-}
-.child:last-child, .child:nth-child(3), .child:nth-child(6){
-    border-right:none ;
+
+/* REMOVE BOTTOM BORDERS - Last row of cells */
+/* Cells in the bottom row don't need bottom borders */
+.child:last-child, .child:nth-child(7), .child:nth-child(8) {
+    border-bottom: none;
 }
 
-.winner{
-    display: block;
-    color: white;
+/* REMOVE RIGHT BORDERS - Last column of cells */
+/* Cells in the last column don't need right borders */
+.child:last-child, .child:nth-child(3), .child:nth-child(6) {
+    border-right: none;
 }
-.show{
-    position:fixed;
-    display: block;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: rgba(0, 0, 0, 0.5);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
 
+/* WINNER MODAL - Hidden by default */
+/* Container for the end-game message and restart button */
+.winner {
+    display: none;              /* Hidden initially (shown with .show class) */
+    color: white;               /* White text for good contrast */
+}
+
+/* WINNER MODAL - Active state (displayed when game ends) */
+/* Shows a dark overlay covering the entire screen with centered content */
+.show {
+    position: fixed;                        /* Cover entire viewport */
+    top: 0;                                 /* Top of screen */
+    left: 0;                                /* Left of screen */
+    right: 0;                               /* Right of screen */
+    bottom: 0;                              /* Bottom of screen */
+    background-color: rgba(0, 0, 0, 0.5);  /* Semi-transparent black overlay */
+    display: flex;                          /* Use flexbox for centering */
+    justify-content: center;                /* Center content horizontally */
+    align-items: center;                    /* Center content vertically */
+    flex-direction: column;                 /* Stack content vertically */
 }
